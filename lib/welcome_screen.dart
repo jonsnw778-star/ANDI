@@ -1,82 +1,98 @@
+
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 class WelcomeScreen extends StatefulWidget {
-final Widget nextScreen;
+  final Widget nextScreen;
 
-const WelcomeScreen({
-super.key,
-required this.nextScreen,
-});
+  const WelcomeScreen({
+    super.key,
+    required this.nextScreen,
+  });
 
-@override
-State<WelcomeScreen> createState() => _WelcomeScreenState();
+  @override
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen>
-with SingleTickerProviderStateMixin {
-late final AnimationController _controller;
-late final Animation<double> _fade;
-late final Animation<double> _scale;
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _fade;
+  late final Animation<double> _scale;
+  late final AudioPlayer _audioPlayer;
 
-@override
-void initState() {
-super.initState();
+  @override
+  void initState() {
+    super.initState();
 
-_controller = AnimationController(
-  vsync: this,
-  duration: const Duration(milliseconds: 1400),
-);
+    _audioPlayer = AudioPlayer();
 
-_fade = CurvedAnimation(
-  parent: _controller,
-  curve: Curves.easeIn,
-);
+    unawaited(
+      _audioPlayer.play(
+        AssetSource('sounds/water_drop.mp3'),
+      ),
+    );
 
-_scale = Tween<double>(begin: 0.75, end: 1).animate(
-  CurvedAnimation(parent: _controller, curve: Curves.elasticOut),
-);
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    );
 
-_controller.forward();
+    _fade = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeIn,
+    );
 
-Timer(const Duration(seconds: 3), () {
-  if (!mounted) return;
+    _scale = Tween<double>(begin: 0.75, end: 1).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.elasticOut,
+      ),
+    );
 
-  Navigator.of(context).pushReplacement(
-    MaterialPageRoute(builder: (_) => widget.nextScreen),
-  );
-});
+    _controller.forward();
 
-}
+    Timer(const Duration(seconds: 3), () {
+      if (!mounted) return;
 
-@override
-void dispose() {
-_controller.dispose();
-super.dispose();
-}
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => widget.nextScreen,
+        ),
+      );
+    });
+  }
 
-@override
-Widget build(BuildContext context) {
-return Scaffold(
-backgroundColor: const Color(0xFF176B5B),
-body: Center(
-child: FadeTransition(
-opacity: _fade,
-child: ScaleTransition(
-scale: _scale,
-child: const Text(
-'حاجتك عندي',
-textDirection: TextDirection.rtl,
-style: TextStyle(
-color: Colors.white,
-fontSize: 38,
-fontWeight: FontWeight.bold,
-letterSpacing: 1,
-),
-),
-),
-),
-),
-);
-}
+  @override
+  void dispose() {
+    _controller.dispose();
+    unawaited(_audioPlayer.dispose());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF176B5B),
+      body: Center(
+        child: FadeTransition(
+          opacity: _fade,
+          child: ScaleTransition(
+            scale: _scale,
+            child: const Text(
+              'حاجتك عندي',
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 38,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

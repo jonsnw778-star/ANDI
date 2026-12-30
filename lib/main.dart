@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'welcome_screen.dart';
 void main() => runApp(const AndiApp());
 
 class AndiApp extends StatelessWidget {
@@ -15,7 +15,7 @@ class AndiApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),
-      home: const HomePage(),
+      home: WelcomeScreen(nextScreen: const HomePage()),
     );
   }
 }

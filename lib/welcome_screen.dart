@@ -29,7 +29,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     _audioPlayer = AudioPlayer();
     unawaited(
       _audioPlayer.play(
-        AssetSource('sounds/water_drop.mp3'),
+        AssetSource('sounds/sounds/water_drop.mp3'),
+
       ),
     );
 

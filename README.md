@@ -1,18 +1,53 @@
+
 # ANDI | عندي
 
-Flutter starter project for the ANDI local marketplace concept.
+منصة سوق محلية ليبية مبنية باستخدام Flutter.
 
-## Current starter screen
-- Arabic and English interface switch
-- RTL/LTR layout
-- Home screen with search field, categories, and request button placeholder
-- Initial launch location: Al Bayda, Libya
+## النسخة
 
-## Important
-This is an early UI starter only. Authentication, merchant approval, database, chat, orders, and in-app payments are not implemented yet.
+Beta 2
 
-## Run on a computer with Flutter installed
+## الهدف
+
+تسهيل الوصول إلى المنتجات والمحلات والمطاعم والخدمات ومقدمي الخدمات داخل ليبيا.
+
+## الواجهات الحالية
+
+- واجهة عربية وإنجليزية.
+- دعم اتجاه RTL و LTR.
+- شاشة بداية متحركة.
+- البحث عن الطلبات.
+- تصنيفات المنتجات والخدمات.
+- اختيار المدن الليبية.
+- نشر الطلبات التجريبية.
+- صفحة الطلبات الخاصة بالمستخدم.
+- وضع التاجر ومقدم الخدمة.
+
+## الأقسام المستهدفة
+
+1. البيع الفردي.
+2. المحلات والشركات.
+3. المطاعم.
+4. الحرف والخدمات.
+5. الخدمات القانونية.
+6. التوصيل والسائقون.
+
+## ملاحظات مهمة
+
+المشروع في مرحلة التطوير التجريبي.
+
+الطلبات الحالية محفوظة داخل ذاكرة التطبيق فقط، ولا توجد قاعدة بيانات دائمة حتى الآن.
+
+تسجيل الحسابات الحقيقي، ومراجعة التجار والسائقين، والدردشة، والدفع الإلكتروني، وإدارة الطلبات تحتاج إلى ربط خدمات خلفية قبل إطلاقها للمستخدمين.
+
+## بناء التطبيق
+
+يتطلب Flutter SDK.
+
 ```bash
 flutter pub get
-flutter run
+flutter analyze
+flutter build apk --release
 ```
+
+يمكن تنزيل ملف APK من GitHub Actions بعد نجاح عملية البناء.

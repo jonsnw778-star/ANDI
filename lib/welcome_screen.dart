@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -21,13 +20,13 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   late final Animation<double> _fade;
   late final Animation<double> _scale;
   late final AudioPlayer _audioPlayer;
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
 
     _audioPlayer = AudioPlayer();
-
     unawaited(
       _audioPlayer.play(
         AssetSource('sounds/water_drop.mp3'),
@@ -53,9 +52,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
     _controller.forward();
 
-    Timer(const Duration(seconds: 3), () {
+    _timer = Timer(const Duration(seconds: 3), () {
       if (!mounted) return;
-
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (_) => widget.nextScreen,
@@ -66,6 +64,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
   @override
   void dispose() {
+    _timer?.cancel();
     _controller.dispose();
     unawaited(_audioPlayer.dispose());
     super.dispose();
@@ -96,3 +95,4 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     );
   }
 }
+

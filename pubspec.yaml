@@ -20,5 +20,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  assets:
-    - assets/sounds/water_drop.mp3
+    assets:
+    - assets/sounds/sounds/water_drop.mp3
+
